@@ -2,21 +2,17 @@ export const portfolio = {
   brand: 'ARPIT.DEV',
   name: 'Arpit Kumar Prajapat',
   role: 'Full Stack Developer',
-  about: {
-    paragraphs: [],
-  },
   contact: {
     email: '',
     links: [],
   },
-  footerNote: 'THE IMPOSSIBLE ROOM — A DEVELOPER EXPERIENCE',
 }
 
 export const navigationSections = [
-  { id: 'home', label: 'HOME' },
-  { id: 'about', label: 'ABOUT' },
-  { id: 'skills', label: 'SKILLS' },
-  { id: 'projects', label: 'PROJECTS' },
-  { id: 'journey', label: 'JOURNEY' },
-  { id: 'contact', label: 'CONTACT' },
+  { id: 'home', path: '/', label: 'HOME' },
+  { id: 'about', path: '/about', label: 'ABOUT' },
+  { id: 'expertise', path: '/expertise', label: 'EXPERTISE' },
+  { id: 'projects', path: '/projects', label: 'PROJECTS' },
+  { id: 'journey', path: '/journey', label: 'JOURNEY' },
+  { id: 'contact', path: '/contact', label: 'CONTACT' },
 ]

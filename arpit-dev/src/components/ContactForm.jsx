@@ -86,7 +86,7 @@ function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit}>
       <label>
         Your name
         <input autoComplete="name" name="name" required maxLength={120} />
@@ -105,14 +105,10 @@ function ContactForm() {
         Message
         <textarea name="message" rows={5} required maxLength={5000} />
       </label>
-      <button
-        className="button button-primary"
-        type="submit"
-        disabled={!endpoint || isSubmitting}
-      >
+      <button type="submit" disabled={!endpoint || isSubmitting}>
         {isSubmitting ? 'Sending…' : endpoint ? 'Send message' : 'Delivery not configured'}
       </button>
-      <p className={`form-feedback is-${feedback.type}`} role="status" aria-live="polite">
+      <p role="status" aria-live="polite" data-status={feedback.type}>
         {feedback.message}
       </p>
     </form>

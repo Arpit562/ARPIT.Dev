@@ -1,22 +1,26 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 function Hero() {
   return (
-    <section className="hero-section" id="home" data-room-section>
-      <p className="hero-kicker">The Impossible Room — A Developer Experience</p>
-      <h1 className="hero-title">Enter the <em>impossible.</em></h1>
-      <p className="hero-description">
-        Building digital experiences beyond ordinary boundaries.
-      </p>
-      <div className="hero-actions">
-        <a className="button button-primary" href="#about">
-          Enter my world <ArrowDown size={16} aria-hidden="true" />
-        </a>
-        <a className="button" href="#projects">
-          Explore projects <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+    <section className="hero-section" id="home" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow" data-reveal><span>01</span>Portfolio / 2026</p>
+        <h1 className="hero-title" id="hero-title" data-hero-title>
+          <span>CREATIVE</span>
+          <span>DEVELOPER<span className="title-period">.</span></span>
+        </h1>
+        <p className="hero-description" data-reveal>
+          Building digital experiences through code, creativity and experimentation.
+        </p>
+        <div className="hero-actions" data-reveal>
+          <Link className="button button--light" to="/projects">Explore projects <span aria-hidden="true">↘</span></Link>
+          <Link className="button button--quiet" to="/about">About me <span aria-hidden="true">↘</span></Link>
+        </div>
       </div>
-      <a className="scroll-cue" href="#about">Scroll to enter</a>
+      <div className="hero-footnote" aria-hidden="true">
+        <span>CODE / FORM / MOTION</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
     </section>
   )
 }

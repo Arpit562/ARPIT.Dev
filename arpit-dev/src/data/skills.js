@@ -1,8 +1,6 @@
-export const skills = []
-
 export const skillGroups = [
-  { id: 'frontend', title: 'Frontend technologies' },
-  { id: 'backend', title: 'Backend technologies' },
-  { id: 'databases', title: 'Databases' },
-  { id: 'tools', title: 'Development tools' },
+  { id: 'frontend', title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
+  { id: 'backend', title: 'Backend', items: ['Python', 'Django', 'FastAPI'] },
+  { id: 'database', title: 'Database', items: ['SQL', 'SQLite'] },
+  { id: 'tools', title: 'Tools', items: ['Git', 'GitHub', 'Linux'] },
 ]

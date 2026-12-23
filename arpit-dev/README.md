@@ -1,6 +1,6 @@
-# THE IMPOSSIBLE ROOM — ARPIT.DEV
+# ARPIT.DEV — Dark Matter
 
-A multi-route portfolio experience set inside a procedural 3D architectural world. The home route remains a scroll-driven room journey; room navigation and in-scene doors link to individual pages.
+Monochrome creative developer portfolio built with React, Vite, Tailwind CSS, React Three Fiber and GSAP.
 
 ## Development
 
@@ -18,24 +18,22 @@ npm run build
 
 ## Portfolio data
 
-- Add verified biography and contact information in `src/data/portfolio.js`.
-- Add real technical skills in `src/data/skills.js`.
-- Add project descriptions and actual GitHub/demo URLs in `src/data/projects.js`.
+- Verified skills are stored in `src/data/skills.js`.
+- Add real project descriptions and GitHub/demo URLs in `src/data/projects.js`.
 - Add verified milestones in `src/data/journey.js`.
+- Add an actual email and social links in `src/data/portfolio.js` when available.
 
-These datasets are currently empty because no verified personal details, repositories, demos, or milestones were present in the existing project. No fake links are rendered.
+Project and journey datasets remain empty because no verified entries were present in the existing project.
 
-The contact form POSTs JSON to `VITE_CONTACT_API_URL`. Until a real API URL is configured, its send button stays disabled and the form explicitly reports that no message can be delivered.
+## Contact form
 
-The room geometry, material maps, and environment reflections are generated in `src/three/`; no downloaded scene or 3D model is used.
+The form POSTs JSON to `VITE_CONTACT_API_URL`. Without a configured endpoint, submission is disabled and the form says so. No endpoint or secret is included in this repository.
 
-## Routes
+## Development
 
-- `/` — full scroll-driven experience
-- `/about`
-- `/skills`
-- `/projects`
-- `/journey`
-- `/contact`
-
-The Vite development server and preview server provide SPA history fallback for direct route loads. Production hosting must also rewrite these paths to `index.html`.
+```sh
+npm install
+npm run dev
+npm run lint
+npm run build
+```

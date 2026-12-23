@@ -1,35 +1,36 @@
-import { Link } from 'react-router-dom'
 import ContactForm from '../components/ContactForm.jsx'
+import SectionTitle from '../components/SectionTitle.jsx'
 import { portfolio } from '../data/portfolio.js'
+import { Link } from 'react-router-dom'
 
-function Contact({ onNavigate }) {
+function Contact() {
   const { contact } = portfolio
 
   return (
-    <section className="content-section contact-section" id="contact" data-room-section aria-labelledby="contact-title">
-      <div className="section-content contact-content" data-reveal>
-        <p className="section-kicker">06 / The final room</p>
-        <h2 className="section-heading" id="contact-title">You have reached <em>the end.</em></h2>
-        <p className="section-copy">
-          The final room. Leave a message, or return to the entrance whenever you are ready.
-        </p>
-        <ContactForm />
-        {contact.links.length > 0 && (
-          <div className="contact-links" aria-label="Other contact links">
+    <section className="content-section contact-section" id="contact" aria-labelledby="contact-title">
+      <div className="section-wrap">
+        <SectionTitle index="06" eyebrow="Have an idea in mind?" id="contact-title">
+          Let’s create something <span className="type-muted">different.</span>
+        </SectionTitle>
+        <div className="contact-layout">
+          <div className="contact-details" data-reveal>
+            <p className="contact-invite">Reach out using the form below.</p>
+            {contact.email && <a className="contact-link" href={`mailto:${contact.email}`}>{contact.email}</a>}
             {contact.links.map(({ label, href }) => (
-              <a className="button" href={href} key={href} target="_blank" rel="noreferrer">
-                {label}
+              <a className="contact-link" href={href} key={href} target="_blank" rel="noreferrer">
+                {label}<span aria-hidden="true"> ↗</span>
               </a>
             ))}
           </div>
-        )}
-        {onNavigate ? (
-          <button className="return-link" type="button" onClick={() => onNavigate('home')}>
-            Return to the entrance
-          </button>
-        ) : (
-          <Link className="return-link" to="#home">Return to the entrance</Link>
-        )}
+          <div className="contact-form-wrap" data-reveal>
+            <ContactForm />
+          </div>
+        </div>
+        <footer className="site-footer">
+          <span>{portfolio.brand}</span>
+          <span>{portfolio.name}</span>
+          <Link to="/">Back to home ↑</Link>
+        </footer>
       </div>
     </section>
   )

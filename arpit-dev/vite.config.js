@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   build: {
     rolldownOptions: {
       output: {
@@ -18,8 +19,8 @@ export default defineConfig({
               test: /node_modules[\\/]@react-three[\\/]/,
             },
             {
-              name: 'three-stdlib',
-              test: /node_modules[\\/]three-stdlib[\\/]/,
+              name: 'gsap',
+              test: /node_modules[\\/]gsap[\\/]/,
             },
           ],
         },

@@ -12,7 +12,10 @@ class SceneErrorBoundary extends Component {
   }
 
   render() {
-    if (this.state.hasError) return this.props.fallback
+    if (this.state.hasError) {
+      return <div className="scene-fallback" aria-hidden="true" />
+    }
+
     return this.props.children
   }
 }

@@ -1,25 +1,29 @@
+import SectionTitle from '../components/SectionTitle.jsx'
 import { journey } from '../data/journey.js'
 
 function Journey() {
   return (
-    <section className="content-section" id="journey" data-room-section aria-labelledby="journey-title">
-      <div className="section-content" data-reveal>
-        <p className="section-kicker">05 / The stairwell</p>
-        <h2 className="section-heading" id="journey-title">Developer <em>journey.</em></h2>
+    <section className="content-section journey-section" id="journey" aria-labelledby="journey-title">
+      <div className="section-wrap">
+        <SectionTitle index="05" eyebrow="Developer journey" id="journey-title">
+          Learning through <span className="type-muted">making.</span>
+        </SectionTitle>
         {journey.length > 0 ? (
-          <div className="journey-list" data-stagger>
+          <ol className="journey-list">
             {journey.map((item) => (
-              <article className="journey-item" key={item.id}>
-                <span className="journey-year">{item.period}</span>
+              <li className="journey-item" key={item.id} data-reveal>
+                <span className="journey-item__period">{item.period}</span>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         ) : (
-          <p className="empty-state">No verified education, role, or milestone history was included in the audited project.</p>
+          <p className="empty-note" data-reveal>
+            Verified milestones will be added as they are supplied.
+          </p>
         )}
       </div>
     </section>

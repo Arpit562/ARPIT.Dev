@@ -1,134 +1,98 @@
-import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { initScrollAnimations } from './animations/scrollAnimations.js'
+import CustomCursor from './components/CustomCursor.jsx'
+import GrainOverlay from './components/GrainOverlay.jsx'
 import Navbar from './components/Navbar.jsx'
 import SceneErrorBoundary from './components/SceneErrorBoundary.jsx'
-import HomePage from './pages/HomePage.jsx'
-import NotFound from './pages/NotFound.jsx'
 import About from './sections/About.jsx'
-import Skills from './sections/Skills.jsx'
-import Projects from './sections/Projects.jsx'
-import Journey from './sections/Journey.jsx'
 import Contact from './sections/Contact.jsx'
-import { portfolio } from './data/portfolio.js'
-import { getRoomId, roomPaths } from './data/routes.js'
-import useActiveSection from './hooks/useActiveSection.js'
-import './App.css'
+import Expertise from './sections/Expertise.jsx'
+import Hero from './sections/Hero.jsx'
+import Journey from './sections/Journey.jsx'
+import Projects from './sections/Projects.jsx'
+import NotFound from './pages/NotFound.jsx'
 
-const SpaceBackground = lazy(() => import('./components/SpaceBackground.jsx'))
+const MainScene = lazy(() => import('./scenes/MainScene.jsx'))
 
-function Experience() {
+const pageTitles = {
+  '/': 'Home',
+  '/about': 'About',
+  '/expertise': 'Expertise',
+  '/projects': 'Projects',
+  '/journey': 'Journey',
+  '/contact': 'Contact',
+}
+
+function RouteEffects() {
   const location = useLocation()
-  const navigate = useNavigate()
-  const navigationRef = useRef(null)
-  const activeSection = useActiveSection(location.pathname)
-  const isHome = location.pathname === '/'
-  const routeRoomId = getRoomId(location.pathname) ?? 'home'
-  const currentRoomId = isHome ? activeSection : routeRoomId
-
-  const navigateToRoom = useCallback((roomId) => {
-    const targetPath = roomPaths[roomId] ?? '/'
-    if (location.pathname === targetPath) return
-    navigate(targetPath)
-  }, [location.pathname, navigate])
-
-  const requestRoomNavigation = useCallback((roomId) => {
-    if (navigationRef.current) {
-      navigationRef.current(roomId)
-      return
-    }
-
-    navigateToRoom(roomId)
-  }, [navigateToRoom])
-
-  function handleHomeLink(event) {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) return
-
-    event.preventDefault()
-    requestRoomNavigation('home')
-  }
+  const navigationType = useNavigationType()
+  const previousLocation = useRef(null)
+  const scrollPositions = useRef(new Map())
 
   useEffect(() => {
-    if (!isHome) return undefined
+    const previousRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => {
+      window.history.scrollRestoration = previousRestoration
+    }
+  }, [])
 
-    let disposed = false
-    let cleanup
+  useLayoutEffect(() => {
+    const previous = previousLocation.current
+    if (previous) scrollPositions.current.set(previous.key, window.scrollY)
 
-    import('./animations/scrollAnimations.js')
-      .then(({ initScrollAnimations }) => {
-        if (!disposed) cleanup = initScrollAnimations()
-      })
-      .catch((error) => {
-        console.error('Unable to initialize scroll animations.', error)
-      })
+    const nextScrollY = navigationType === 'POP' && previous
+      ? scrollPositions.current.get(location.key) ?? 0
+      : 0
+
+    previousLocation.current = { key: location.key }
+    window.scrollTo({ top: nextScrollY, behavior: 'instant' })
+    document.title = `${pageTitles[location.pathname] ?? 'Page not found'} — ARPIT.DEV`
+
+    const cleanupAnimations = initScrollAnimations()
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
 
     return () => {
-      disposed = true
-      cleanup?.()
+      cleanupAnimations()
+      window.cancelAnimationFrame(refreshFrame)
     }
-  }, [isHome])
+  }, [location.key, location.pathname, navigationType])
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [location.pathname])
+  return null
+}
 
+function SiteLayout() {
   return (
     <>
-      <Navbar
-        currentRoomId={currentRoomId}
-        isHome={isHome}
-        onNavigate={requestRoomNavigation}
-      />
-      <div className="scroll-progress" data-scroll-progress aria-hidden="true" />
-      <main
-        id="room-scroll-track"
-        className={isHome ? 'room-scroll-track is-home' : 'room-scroll-track is-single-room'}
-      >
-        <SceneErrorBoundary fallback={<div className="world-loading-placeholder" role="status">3D room unavailable. Portfolio content remains accessible.</div>}>
-          <Suspense fallback={<div className="world-loading-placeholder" aria-hidden="true" />}>
-            <SpaceBackground
-              currentRoomId={currentRoomId}
-              routeRoomId={routeRoomId}
-              isHome={isHome}
-              navigationRef={navigationRef}
-              onRouteChange={navigateToRoom}
-            />
-          </Suspense>
-        </SceneErrorBoundary>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <SceneErrorBoundary>
+        <Suspense fallback={<div className="scene-fallback" aria-hidden="true" />}>
+          <MainScene />
+        </Suspense>
+      </SceneErrorBoundary>
+      <GrainOverlay />
+      <CustomCursor />
+      <Navbar />
+      <RouteEffects />
+      <main id="main-content">
         <Routes>
-          <Route path="/" element={<HomePage onNavigate={requestRoomNavigation} />} />
+          <Route path="/" element={<Hero />} />
           <Route path="/about" element={<About />} />
-          <Route path="/skills" element={<Skills />} />
+          <Route path="/expertise" element={<Expertise />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/journey" element={<Journey />} />
-          <Route path="/contact" element={<Contact onNavigate={requestRoomNavigation} />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer className="site-footer">
-        <Link
-          className="brand"
-          to="/"
-          onClick={handleHomeLink}
-          aria-label={`${portfolio.brand}, back home`}
-        >
-          <span className="brand-mark">A</span>
-          <span>{portfolio.brand}</span>
-        </Link>
-        <p>{portfolio.footerNote}</p>
-        <Link
-          to="/"
-          className="back-to-top"
-          onClick={handleHomeLink}
-        >
-          Return home ↑
-        </Link>
-      </footer>
     </>
   )
 }
@@ -136,7 +100,7 @@ function Experience() {
 function App() {
   return (
     <BrowserRouter>
-      <Experience />
+      <SiteLayout />
     </BrowserRouter>
   )
 }

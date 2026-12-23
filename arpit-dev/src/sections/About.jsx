@@ -1,38 +1,17 @@
+import SectionTitle from '../components/SectionTitle.jsx'
 import { portfolio } from '../data/portfolio.js'
 
 function About() {
-  const { about } = portfolio
-
   return (
-    <section className="content-section" id="about" data-room-section aria-labelledby="about-title">
-      <div className="section-content" data-reveal>
-        <p className="section-kicker">02 / The portrait room</p>
-        <p className="about-identity">
-          {portfolio.name}
-          <span>{portfolio.role}</span>
+    <section className="content-section about-section" id="about" aria-labelledby="about-title">
+      <div className="section-wrap">
+        <SectionTitle index="02" eyebrow="A little about me" id="about-title">
+          Making the digital <span className="type-muted">feel tangible.</span>
+        </SectionTitle>
+        <p className="about-lead" data-reveal>
+          I’m {portfolio.name}, a {portfolio.role.toLowerCase()} building digital experiences
+          through code, creativity and experimentation.
         </p>
-        <div className="about-grid">
-          <div className="about-copy">
-            <h2 className="section-heading" id="about-title">About <em>me.</em></h2>
-            {about.paragraphs.length > 0 ? (
-              about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-            ) : (
-              <p className="empty-state">A biography has not been added to the existing portfolio yet.</p>
-            )}
-          </div>
-          <div className="about-details">
-            {[
-              ['Background', 'Add verified education, work, or personal background.'],
-              ['Learning journey', 'Add the real milestones that shaped your development.'],
-              ['Technical interests', 'Add current interests and areas of focus.'],
-            ].map(([label, message]) => (
-              <article className="about-detail" key={label}>
-                <h3>{label}</h3>
-                <p>{message}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )

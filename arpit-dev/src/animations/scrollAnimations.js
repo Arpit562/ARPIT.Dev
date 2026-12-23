@@ -1,81 +1,71 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import {
-  cardRevealTo,
-  sectionRevealFrom,
-  sectionRevealTo,
-} from './transitions.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function initScrollAnimations(scope = document) {
+export function initScrollAnimations() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const context = gsap.context(() => {
-    const progressBar = scope.querySelector('[data-scroll-progress]')
+    const reveals = gsap.utils.toArray('[data-reveal]')
+    const staggerGroups = gsap.utils.toArray('[data-stagger]')
 
-    if (progressBar) {
-      gsap.fromTo(
-        progressBar,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'max',
-            scrub: true,
-          },
-        },
-      )
-    }
-
-    const revealElements = gsap.utils.toArray('[data-reveal]', scope)
-    const staggerGroups = gsap.utils.toArray('[data-stagger]', scope)
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(revealElements, { autoAlpha: 1, y: 0 })
+    if (reducedMotion) {
+      gsap.set(reveals, { autoAlpha: 1, y: 0 })
       staggerGroups.forEach((group) => gsap.set(group.children, { autoAlpha: 1, y: 0 }))
       return
     }
 
-    revealElements.forEach((element) => {
-      gsap.fromTo(element, sectionRevealFrom, {
-        ...sectionRevealTo,
+    const heroLines = gsap.utils.toArray('[data-hero-title] > span')
+    gsap.fromTo(heroLines, {
+      autoAlpha: 0,
+      yPercent: 110,
+    }, {
+      autoAlpha: 1,
+      yPercent: 0,
+      duration: 1,
+      stagger: 0.14,
+      ease: 'power4.out',
+      clearProps: 'all',
+    })
+
+    reveals.forEach((element) => {
+      gsap.fromTo(element, {
+        autoAlpha: 0,
+        y: 24,
+      }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'all',
         scrollTrigger: {
           trigger: element,
-          start: 'top 84%',
+          start: 'top 88%',
           once: true,
         },
       })
     })
 
     staggerGroups.forEach((group) => {
-      gsap.fromTo(group.children, sectionRevealFrom, {
-        ...cardRevealTo,
+      gsap.fromTo(group.children, {
+        autoAlpha: 0,
+        y: 28,
+      }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.72,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'all',
         scrollTrigger: {
           trigger: group,
-          start: 'top 84%',
+          start: 'top 86%',
           once: true,
         },
       })
     })
+  })
 
-    const heroElements = gsap.utils.toArray('[data-hero-enter]', scope)
-    if (heroElements.length) {
-      gsap.fromTo(
-        heroElements,
-        { autoAlpha: 0, y: 18 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: 'power2.out',
-          clearProps: 'opacity,visibility,transform',
-        },
-      )
-    }
-  }, scope)
-
+  ScrollTrigger.refresh()
   return () => context.revert()
 }
