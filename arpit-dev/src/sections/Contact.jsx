@@ -3,11 +3,15 @@ import SectionTitle from '../components/SectionTitle.jsx'
 import { portfolio } from '../data/portfolio.js'
 import { Link } from 'react-router-dom'
 
-function Contact() {
+function Contact({ featured = false }) {
   const { contact } = portfolio
 
   return (
-    <section className="content-section contact-section" id="contact" aria-labelledby="contact-title">
+    <section
+      className={`content-section contact-section${featured ? ' contact-section--home' : ''}`}
+      id="contact"
+      aria-labelledby="contact-title"
+    >
       <div className="section-wrap">
         <SectionTitle index="06" eyebrow="Have an idea in mind?" id="contact-title">
           Let’s create something <span className="type-muted">different.</span>

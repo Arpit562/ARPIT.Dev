@@ -5,10 +5,10 @@ function Hero() {
     <section className="hero-section" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow" data-reveal><span>01</span>Portfolio / 2026</p>
-        <h1 className="hero-title" id="hero-title" data-hero-title>
-          <span>CREATIVE</span>
-          <span>DEVELOPER<span className="title-period">.</span></span>
-        </h1>
+      <h1 className="hero-title" id="hero-title" data-hero-title>
+  <span>DESIGNING</span>
+  <span>THE DIGITAL.</span>
+</h1>
         <p className="hero-description" data-reveal>
           Building digital experiences through code, creativity and experimentation.
         </p>
