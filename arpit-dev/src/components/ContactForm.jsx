@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 
 const endpoint = import.meta.env.VITE_CONTACT_API_URL?.trim() ?? ''
@@ -7,41 +8,50 @@ function ContactForm() {
   const [feedback, setFeedback] = useState({
     type: endpoint ? 'info' : 'error',
     message: endpoint
-      ? 'Messages are sent securely to the configured portfolio API.'
-      : 'Message delivery is disabled until VITE_CONTACT_API_URL is configured.',
+      ? 'Your message will be sent through our contact service.'
+      : 'Message delivery is not configured yet.',
   })
 
   async function handleSubmit(event) {
     event.preventDefault()
+
     if (isSubmitting) return
+
     const form = event.currentTarget
 
     if (!endpoint) {
       setFeedback({
         type: 'error',
-        message: 'No message was sent. Configure VITE_CONTACT_API_URL to enable delivery.',
+        message: 'Contact service is not configured.',
       })
       return
     }
 
     let destination
+
     try {
       destination = new URL(endpoint, window.location.origin)
+
       if (!['http:', 'https:'].includes(destination.protocol)) {
-        throw new Error('The configured contact API must use HTTP or HTTPS.')
+        throw new Error('Contact API must use HTTP or HTTPS.')
       }
-      if (window.location.protocol === 'https:' && destination.protocol !== 'https:') {
-        throw new Error('The contact API must use HTTPS on this secure page.')
+
+      if (
+        window.location.protocol === 'https:' &&
+        destination.protocol !== 'https:'
+      ) {
+        throw new Error('Contact API must use HTTPS.')
       }
     } catch (error) {
       setFeedback({
         type: 'error',
-        message: error instanceof Error ? error.message : 'The configured contact API URL is invalid.',
+        message: error.message || 'Invalid API URL.',
       })
       return
     }
 
     const formData = new FormData(form)
+
     const payload = {
       name: String(formData.get('name') ?? '').trim(),
       email: String(formData.get('email') ?? '').trim(),
@@ -49,8 +59,12 @@ function ContactForm() {
     }
 
     setIsSubmitting(true)
+
     const controller = new AbortController()
-    const timeoutId = window.setTimeout(() => controller.abort(), 15000)
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      15000
+    )
 
     try {
       const response = await fetch(destination, {
@@ -63,21 +77,43 @@ function ContactForm() {
         signal: controller.signal,
       })
 
+      let result = {}
+
+      try {
+        result = await response.json()
+      } catch {
+        throw new Error('Invalid response received from contact service.')
+      }
+
       if (!response.ok) {
-        throw new Error(`The contact service responded with status ${response.status}.`)
+        const errorMessage =
+          typeof result.message === 'string'
+            ? result.message
+            : 'Unable to send your message.'
+
+        throw new Error(errorMessage)
       }
 
       form.reset()
+
+      const emailFailed = result.message
+        ?.toLowerCase()
+        .includes('email notification failed')
+
       setFeedback({
-        type: 'success',
-        message: 'Your message was sent successfully.',
+        type: emailFailed ? 'warning' : 'success',
+        message:
+          result.message ||
+          'Your message has been received successfully.',
       })
     } catch (error) {
       setFeedback({
         type: 'error',
-        message: error instanceof Error
-          ? error.message
-          : 'The message could not be sent. Please try again later.',
+        message:
+          error.name === 'AbortError'
+            ? 'Request timed out. Please try again.'
+            : error.message ||
+              'Message could not be sent. Please try again later.',
       })
     } finally {
       window.clearTimeout(timeoutId)
@@ -89,8 +125,14 @@ function ContactForm() {
     <form onSubmit={handleSubmit}>
       <label>
         Your name
-        <input autoComplete="name" name="name" required maxLength={120} />
+        <input
+          autoComplete="name"
+          name="name"
+          required
+          maxLength={120}
+        />
       </label>
+
       <label>
         Email address
         <input
@@ -101,14 +143,30 @@ function ContactForm() {
           maxLength={254}
         />
       </label>
+
       <label>
         Message
-        <textarea name="message" rows={5} required maxLength={5000} />
+        <textarea
+          name="message"
+          rows={5}
+          required
+          maxLength={5000}
+        />
       </label>
+
       <button type="submit" disabled={!endpoint || isSubmitting}>
-        {isSubmitting ? 'Sending…' : endpoint ? 'Send message' : 'Delivery not configured'}
+        {isSubmitting
+          ? 'Sending…'
+          : endpoint
+            ? 'Send message'
+            : 'Delivery not configured'}
       </button>
-      <p role="status" aria-live="polite" data-status={feedback.type}>
+
+      <p
+        role="status"
+        aria-live="polite"
+        data-status={feedback.type}
+      >
         {feedback.message}
       </p>
     </form>
