@@ -50,7 +50,10 @@ Message:
                 )
 
                 # Send email
-                email.send(fail_silently=False)
+                sent_count = email.send(fail_silently=False)
+
+                if sent_count != 1:
+                   raise Exception("Email was not accepted by the email backend.")
 
                 return Response({
                     "success": True,
