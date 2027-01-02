@@ -1,5 +1,18 @@
 
 export const projects = [
+
+    {
+    id: 'vaporx',
+    name: 'VaporX — VPN Project',
+    category: 'VPN / FULL-STACK',
+    description:
+      'An experimental VPN platform focused on a connected experience across frontend, backend and network infrastructure.',
+    stack: ['React', 'Django', 'PostgreSQL', 'WireGuard'],
+    status: 'IN DEVELOPMENT',
+    github: '',
+    demo: '',
+  },
+
   {
     id: 'portfolio',
     name: 'Personal Portfolio Website',
@@ -65,17 +78,6 @@ export const projects = [
       'An interactive quiz application focused on frontend logic and user interactions.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     status: 'PERSONAL PROJECT',
-    github: '',
-    demo: '',
-  },
-  {
-    id: 'vaporx',
-    name: 'VaporX — VPN Project',
-    category: 'VPN / FULL-STACK',
-    description:
-      'An experimental VPN platform focused on a connected experience across frontend, backend and network infrastructure.',
-    stack: ['React', 'Django', 'PostgreSQL', 'WireGuard'],
-    status: 'IN DEVELOPMENT',
     github: '',
     demo: '',
   },
