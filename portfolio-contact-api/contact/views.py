@@ -1,4 +1,6 @@
 
+import logging
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -9,13 +11,14 @@ from django.core.mail import send_mail
 from .serializers import ContactMessageSerializer
 
 
-class  ContactMessageView(APIView):
+logger = logging.getLogger(__name__)
+
+
+class ContactMessageView(APIView):
 
     def post(self, request):
 
-        serializer = ContactMessageSerializer(
-            data=request.data
-        )
+        serializer = ContactMessageSerializer(data=request.data)
 
         # Validate incoming data
         if serializer.is_valid():
@@ -55,6 +58,8 @@ Message:
                 }, status=status.HTTP_201_CREATED)
 
             except Exception:
+                logger.exception("Portfolio contact email failed")
+
                 return Response({
                     "success": True,
                     "message": "Your message was saved, but email notification failed."
