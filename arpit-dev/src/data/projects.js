@@ -1,3 +1,4 @@
+
 export const projects = [
   {
     id: 'portfolio',
@@ -21,6 +22,19 @@ export const projects = [
     github: '',
     demo: '',
   },
+
+  {
+  id: 'student-course-management',
+  name: 'Student & Course Management System',
+  category: 'BACKEND DEVELOPMENT',
+  description:
+    'Developed a student and course management system with Django REST Framework, implementing REST APIs for managing student records and course information with frontend dashboard integration.',
+  stack: ['Python', 'Django', 'Django REST Framework', 'React'],
+  status: 'PERSONAL PROJECT',
+  github: 'YOUR_GITHUB_REPO_URL',
+  demo: '',
+ },
+
   {
     id: 'weather',
     name: 'Weather Application',
@@ -65,4 +79,51 @@ export const projects = [
     github: '',
     demo: '',
   },
-]
+
+  // Additional Projects
+
+  {
+    id: 'omega-classes',
+    name: 'Omega Classes Indore — UI/UX Redesign',
+    category: 'UI/UX / WEB DEVELOPMENT',
+    description:
+      'Enhanced the user interface and user experience of the Omega Classes website, focusing on a more engaging and accessible digital experience.',
+    stack: ['React', 'Firebase'],
+    status: 'LET SKILLIFY PROJECT',
+    github: '',
+    demo: '',
+  },
+  {
+    id: 'chunav-prachar-samagri',
+    name: 'Chunav Prachar Samagri — Election Campaign Product Website',
+    category: 'E-COMMERCE / WEB DEVELOPMENT',
+    description:
+      'Developed an e-commerce platform for showcasing and selling election campaign products through an organized online shopping experience.',
+    stack: ['React', 'Firebase'],
+    status: 'LET SKILLIFY PROJECT',
+    github: '',
+    demo: '',
+  },
+  {
+    id: 'urban-era-builders',
+    name: 'Urban Era Builders — 3D Exterior & Interior Design Studio',
+    category: '3D WEB DESIGN',
+    description:
+      'Developed a website for an exterior and interior design studio, presenting architectural projects and design services through an engaging visual interface.',
+    stack: ['React', 'Firebase'],
+    status: 'LET SKILLIFY PROJECT',
+    github: '',
+    demo: '',
+  },
+  {
+    id: 'glocal-ship',
+    name: 'Glocal Ship — Homepage Development',
+    category: 'WEB DEVELOPMENT',
+    description:
+      'Contributed to the development of the Glocal Ship homepage as part of a collaborative team project.',
+    stack: ['React', 'Firebase'],
+    status: 'TEAM PROJECT',
+    github: '',
+    demo: '',
+  },
+];
