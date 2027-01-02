@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from django.conf import settings
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 
 from .serializers import ContactMessageSerializer
 
@@ -40,17 +40,17 @@ Message:
 """
 
             try:
-                # Send email notification
-                send_mail(
+                # Create email
+                email = EmailMessage(
                     subject=subject,
-                    message=email_message,
+                    body=email_message,
                     from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[
-                        settings.CONTACT_RECEIVER_EMAIL
-                    ],
-                    fail_silently=False,
+                    to=[settings.CONTACT_RECEIVER_EMAIL],
                     reply_to=[contact.email],
                 )
+
+                # Send email
+                email.send(fail_silently=False)
 
                 return Response({
                     "success": True,
